@@ -10,6 +10,31 @@ Worse - the Standard Diagnostics will fail silently by pretending to correctly f
 - Create a hard disk image with max. 1024 cylinders and 8 heads.
 - Install UNIX 3.51 
 - Install [FIXDISK 2.0](http://unixpc.taronga.com/kernel/FIXDISK2.0+IN.gz)
+  * On the PC side:
+    - `dd if=/dev/zero of=discim bs=512 count=800`
+  * On the UNIX side:
+    - F11 (load floppy disk)
+    - `fdfmt10.nl` (format, 10-sector)
+    - F11 (unload floppy disk)
+  * On the PC side:
+    - `dd if=FIXDISK2.0+IN.cpio of=discim bs=512 seek=10 count=790`
+  * On the UNIX side:
+    - F11 (load floppy disk)
+    - `cd /tmp`
+    - `dd if=/dev/rfp021 of=fixdisk.1 bs=512`
+    - F11 (unload floppy disk)
+  * On the PC side:
+    - `dd if=FIXDISK2.0+IN.cpio of=discim bs=512 seek=10 count=790 skip=790`
+  * On the UNIX side:
+    - F11 (load floppy disk)
+    - `cd /tmp`
+    - `dd if=/dev/rfp021 of=fixdisk.2 bs=512`
+    - F11 (unload floppy disk)
+    - `cat fixdisk.1 fixdisk.2 > fixdisk.tmp`
+    - `dd if=fixdisk.tmp of=fixdisk2.cpio bs=1024 count=685`
+    - `mkdir fixdisk; cd fixdisk`
+    - `cpio -icduvmB < ../fixdisk2.cpio`
+    - `./Install`
 
 
 ## Creating the Diags floppy
